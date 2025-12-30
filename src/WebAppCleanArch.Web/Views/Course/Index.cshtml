@@ -1,0 +1,41 @@
+@model IEnumerable<WebAppCleanArch.Domain.Entities.Course>
+
+<h2>Daftar Course</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Tambah Course</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Kode</th>
+            <th>Nama</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.CourseCode</td>
+                <td>@c.Name</td>
+                <td class="d-flex gap-1">
+                    <a asp-action="Details" asp-route-id="@c.Id" class="btn btn-sm btn-info text-white">
+                        Detail
+                    </a>
+
+                    <a asp-action="Edit" asp-route-id="@c.Id" class="btn btn-sm btn-warning">
+                        Edit
+                    </a>
+
+                    <a asp-action="Delete" asp-route-id="@c.Id" class="btn btn-sm btn-danger">
+                        Delete
+                    </a>
+                </td>
+
+
+            </tr>
+        }
+    </tbody>
+</table>

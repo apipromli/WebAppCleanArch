@@ -1,0 +1,35 @@
+@model WebAppCleanArch.Domain.Entities.Course
+
+@{
+    ViewData["Title"] = "Hapus Course";
+}
+
+<h2>Hapus Course</h2>
+
+<h4>Apakah Anda yakin ingin menghapus course ini?</h4>
+
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">Kode</dt>
+    <dd class="col-sm-9">@Model.CourseCode</dd>
+
+    <dt class="col-sm-3">Nama</dt>
+    <dd class="col-sm-9">@Model.Name</dd>
+
+</dl>
+
+@if (Model.StudentCourses != null && Model.StudentCourses.Any())
+{
+    <div class="alert alert-warning">
+        <strong>Peringatan:</strong>
+        Course ini sedang diambil oleh
+        <b>@Model.StudentCourses.Count</b> mahasiswa.
+    </div>
+}
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Hapus</button>
+    <a asp-action="Index" class="btn btn-secondary">Batal</a>
+</form>

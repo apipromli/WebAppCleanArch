@@ -1,0 +1,40 @@
+@model WebAppCleanArch.Domain.Entities.Student
+
+<h2>Detail Siswa</h2>
+
+<hr />
+<p><strong>Nama:</strong> @Model.Name</p>
+<p><strong>Email:</strong> @Model.Email</p>
+<p><strong>Usia:</strong> @Model.Age</p>
+
+<h4>Course yang Diambil</h4>
+
+@if (Model.StudentCourses != null && Model.StudentCourses.Any())
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Nama</th>
+                <th>Kode</th>
+                
+
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var c in Model.StudentCourses)
+            {
+                <tr>
+                    <td>@c.Course.Name</td>
+                    <td>@c.Course.CourseCode</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Belum mengambil course.</p>
+}
+
+<button type="Edit" class="btn btn-primary" sp-route-id="@Model.Id">Edit</button>
+<a asp-action="Index" class="btn btn-secondary">Kembali</a>

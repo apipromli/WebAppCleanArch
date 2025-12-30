@@ -1,0 +1,66 @@
+@model IEnumerable<WebAppCleanArch.Domain.Entities.Student>
+
+<h2>Daftar Siswa</h2>
+
+<form method="get" asp-action="Index" class="mb-3">
+    <input type="text" name="search" value="@ViewBag.Search" class="form-control w-25 d-inline"
+        placeholder="Cari siswa..." />
+    <button type="submit" class="btn btn-secondary">Cari</button>
+</form>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Tambah Siswa</a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Nama</th>
+            <th>Email</th>
+            <th>Usia</th>
+            <th>Course</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Email</td>
+                <td>@item.Age</td>
+                <td>
+                    @if (item.StudentCourses != null && item.StudentCourses.Any())
+                    {
+                        <ul>
+                            @foreach (var c in item.StudentCourses)
+                            {
+                               <li>@c.Course.Name</li>
+
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <span>-</span>
+                    }
+                </td>
+                <td class="d-flex gap-1">
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info text-white">
+                        Detail
+                    </a>
+
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">
+                        Edit
+                    </a>
+
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">
+                        Delete
+                    </a>
+                </td>
+
+
+            </tr>
+        }
+    </tbody>
+</table>
